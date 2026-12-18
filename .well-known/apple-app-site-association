@@ -4,7 +4,8 @@
       {
         "appIDs": ["YH459XD2AH.com.phoenixnfox.ORA"],
         "components": [
-          { "/": "/@*", "comment": "Profile links: https://myora.report/@username opens that profile in ORA." }
+          { "/": "/@*", "comment": "Profile links: https://myora.report/@username opens that profile in ORA." },
+          { "/": "/event/*", "comment": "Event Ratings links: https://myora.report/event/<code> opens that event rating in ORA." }
         ]
       }
     ]

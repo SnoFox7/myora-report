@@ -19,23 +19,46 @@
 <section class="hero">
 <h1>Download ORA to view this profile</h1>
 <p class="meta">Profiles open in the ORA app. Download ORA, then open this link again or scan the QR code.</p>
-<p><a class="btn" href="https://apps.apple.com/app/id6842842491">Download on the App Store</a></p>
+<p><a class="btn" href="https://apps.apple.com/us/app/ora-the-color-of-life/id6842842491">Download on the App Store</a></p>
 <p><a id="openapp" href="#">Already have ORA? Open this profile in the app</a></p>
+</section>
+</main>
+<main id="event" hidden>
+<section class="hero">
+<h1>Thank you for attending. We appreciate your feedback.</h1>
+<p class="meta">Rating is always free for attendees. This is an anonymous submission and only available for a limited time. No event details are shown on this website.</p>
+<p class="meta">Event join code: <strong id="eventcode"></strong></p>
+<p><a class="btn" href="https://apps.apple.com/us/app/ora-the-color-of-life/id6842842491">Download ORA on the App Store</a></p>
+<p><a id="openevent" href="#">Already have ORA? Open this event in the app</a></p>
 </section>
 </main>
 <footer class="site">Phoenix N Fox, LLC · <a href="mailto:support@myora.report">support@myora.report</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></footer>
 <script>
-// GitHub Pages has no per-profile pages, so /@username lands here with a 404 status.
-// Show the download page for profile links. No profile data is read or shown.
+// GitHub Pages has no per-profile or per-event pages, so /@username and /event/<code>
+// land here with a 404 status. Swap in the matching landing page without reading server data.
 (function () {
-  var m = /^\/@([^\/]+)\/?$/.exec(location.pathname);
-  if (!m) { return; }
-  var username;
-  try { username = decodeURIComponent(m[1]); } catch (e) { return; }
-  document.getElementById("notfound").hidden = true;
-  document.getElementById("profile").hidden = false;
-  document.title = "View this profile in ORA · ORA - The Color of Life";
-  document.getElementById("openapp").href = "ora://profile/" + encodeURIComponent(username);
+  var profileMatch = /^\/@([^\/]+)\/?$/.exec(location.pathname);
+  if (profileMatch) {
+    var username;
+    try { username = decodeURIComponent(profileMatch[1]); } catch (e) { return; }
+    document.getElementById("notfound").hidden = true;
+    document.getElementById("profile").hidden = false;
+    document.title = "View this profile in ORA · ORA - The Color of Life";
+    document.getElementById("openapp").href = "ora://profile/" + encodeURIComponent(username);
+    return;
+  }
+
+  var eventMatch = /^\/event\/([^\/]+)\/?$/i.exec(location.pathname);
+  if (eventMatch) {
+    var code;
+    try { code = decodeURIComponent(eventMatch[1]).trim().toUpperCase(); } catch (e) { return; }
+    if (!code) { return; }
+    document.getElementById("notfound").hidden = true;
+    document.getElementById("event").hidden = false;
+    document.title = "Thank you for attending · ORA - The Color of Life";
+    document.getElementById("eventcode").textContent = code;
+    document.getElementById("openevent").href = "ora://event/" + encodeURIComponent(code);
+  }
 })();
 </script>
 </body>
