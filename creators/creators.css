@@ -1,0 +1,62 @@
+/* Creator Guide (/creators/) only. Builds on /home.css tokens. */
+.cg-hero { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.cg-lead { max-width: 42rem; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 2.4rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.steps li { counter-increment: step; position: relative; padding: 1.1rem 1.2rem 1.1rem 3.4rem; border-radius: var(--radius); background: rgba(22,22,36,.6); border: 1px solid var(--line); color: #d6d6e2; }
+.steps li::before { content: counter(step); position: absolute; left: 1.1rem; top: 1.05rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem; color: #0b0b14; background: linear-gradient(135deg, #f5f5ff, #d9d4ff); }
+.steps strong { color: var(--fg); }
+
+.jumps { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 2rem; }
+.jumps-label { color: var(--muted); font-size: .9rem; margin-right: .3rem; }
+.jumps a, .picker a { display: inline-block; padding: .35rem .85rem; border-radius: 999px; border: 1px solid #3a3a55; color: var(--fg); text-decoration: none; font-size: .92rem; background: rgba(17,17,29,.6); }
+.jumps a:hover, .picker a:hover { border-color: var(--accent); }
+
+.cg-section { padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+.cg-section.alt { background: var(--bg2); }
+.cg-section h2, .final h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+.narrow { max-width: 52rem; }
+
+.picker { list-style: none; padding: 0; margin: 1.6rem 0 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.picker a { font-weight: 600; }
+
+.playbooks { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.playbook, .mech, .role, .share-card { position: relative; padding: 1.4rem 1.5rem; border-radius: var(--radius); background: rgba(22,22,36,.6); border: 1px solid var(--line); scroll-margin-top: 84px; }
+.playbook:target, .mech:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 40px rgba(167,139,250,.25); }
+.anchor-alias { position: absolute; top: 0; scroll-margin-top: 84px; }
+.playbook h3, .mech h3, .role h3, .share-card h3 { margin: 0 0 .5rem; font-size: 1.35rem; letter-spacing: -.01em; }
+.playbook p, .mech p, .role p, .share-card p { margin: 0 0 .8rem; color: #d6d6e2; }
+.tag { text-transform: uppercase; letter-spacing: .12em; font-size: .74rem !important; font-weight: 700; color: var(--accent) !important; margin: 0 0 .35rem !important; }
+.playbook dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: .45rem 1rem; margin: .8rem 0 0; font-size: .96rem; }
+.playbook dt { color: var(--muted); font-weight: 600; }
+.playbook dd { margin: 0; color: #d6d6e2; }
+.parked { margin-top: 1.6rem; padding: 1rem 1.2rem; border-radius: 16px; border: 1px dashed #3a3a55; color: var(--muted); }
+.parked strong { color: var(--fg); }
+
+.mech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.8rem; }
+.mech { background: rgba(22,22,36,.7); }
+.mech p:last-child { margin-bottom: 0; }
+#mechanics { position: relative; }
+#export-cards { top: 0; }
+
+.share-card { margin-top: 1.2rem; }
+.share-card p:last-child { margin-bottom: 0; }
+.muted-card { background: transparent; border-style: dashed; }
+
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.8rem; }
+.role p:last-child { margin-bottom: 0; }
+
+.start-steps { grid-template-columns: repeat(2, 1fr); max-width: 48rem; margin: 1.8rem auto 1.8rem; text-align: left; }
+.center { margin-left: auto; margin-right: auto; }
+
+@media (max-width: 860px) {
+  .top nav { display: flex; }
+  .top nav { gap: .8rem; }
+  .steps, .playbooks, .mech-grid, .roles { grid-template-columns: 1fr; }
+  .start-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .top nav { display: none; }
+  .playbook dl { grid-template-columns: 1fr; gap: .1rem; }
+  .playbook dd { margin-bottom: .5rem; }
+  .playbook, .mech, .role, .share-card { padding: 1.2rem 1.1rem; }
+}
